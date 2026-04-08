@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'IA en contexte OEPRE - Support Pédagogique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --oepre-blue: #000091;
+            --oepre-red: #E1000F;
+        }
+ 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+ 
+        .oepre-blue-bg { background-color: var(--oepre-blue); }
+        .oepre-blue-text { color: var(--oepre-blue); }
+        .oepre-red-bg { background-color: var(--oepre-red); }
+ 
+        .nav-link {
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+            padding: 0.5rem 0;
+        }
+ 
+        .nav-link.active {
+            color: var(--oepre-blue);
+            border-bottom-color: var(--oepre-blue);
+            font-weight: 700;
+        }
+ 
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+ 
+        .view-section.active {
+            display: block;
+        }
+ 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+ 
+        .hero-gradient {
+            background: linear-gradient(135deg, #000091 0%, #000066 100%);
+        }
+ 
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+ 
+        .modal-content {
+            background: white;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+        }
+ 
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+ 
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+ 
+    <!-- BARRE DE NAVIGATION -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-full mx-auto px-4 lg:px-6">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2 lg:gap-3 cursor-pointer shrink-0" onclick="showSection('home')">
+                    <div class="w-8 h-8 lg:w-10 lg:h-10 oepre-blue-bg rounded flex items-center justify-center text-white font-bold text-xs lg:text-base">IA</div>
+                    <div>
+                        <h1 class="text-xs lg:text-lg font-extrabold tracking-tight text-slate-900 leading-none uppercase">IA & OEPRE</h1>
+                        <p class="hidden lg:block text-[10px] text-slate-500 font-bold uppercase tracking-widest italic">Ressources & Accompagnement</p>
+                    </div>
+                </div>
+                
+                <nav class="flex space-x-2 lg:space-x-4 overflow-x-auto no-scrollbar">
+                    <button onclick="showSection('home')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="home">Accueil</button>
+                    <button onclick="showSection('cadre')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="cadre">Cadre</button>
+                    <button onclick="showSection('facilitation')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="facilitation">Facilitation</button>
+                    <button onclick="showSection('apprentissage')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="apprentissage">Apprentissage</button>
+                    <button onclick="showSection('ressources')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="ressources">Conception</button>
+                    <button onclick="showSection('impact')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="impact">Effets</button>
+                    <button onclick="showSection('presse')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap" data-section="presse">Presse</button>
+                    <button onclick="showSection('annexes')" class="nav-link text-[10px] lg:text-xs font-medium text-slate-600 whitespace-nowrap font-bold" data-section="annexes">Ateliers du projet</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+ 
+    <main class="flex-grow">
+        
+        <!-- SECTION : ACCUEIL -->
+        <section id="home" class="view-section active">
+            <div class="hero-gradient text-white py-20 px-6">
+                <div class="max-w-5xl mx-auto text-center">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6">L'IA pour l'accompagnement des parents en OEPRE</h2>
+                    <p class="text-xl opacity-90 font-light max-w-3xl mx-auto mb-10 leading-relaxed">
+                        Mise en œuvre d'étayages pour faciliter la compréhension, soutenir les apprentissages langagiers et élaborer des ressources adaptées.
+                    </p>
+                    <div class="inline-block border border-white/30 bg-white/10 backdrop-blur-sm text-white px-6 py-3 rounded-xl font-bold text-sm">
+                        Démarche pédagogique et usage raisonné
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="max-w-6xl mx-auto px-6 -mt-12 pb-20 text-center">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-10 rounded-2xl shadow-xl border-b-4 border-blue-600 cursor-pointer hover:bg-slate-50 transition" onclick="showSection('facilitation')">
+                        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6"><i data-lucide="zap" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Facilitation</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Favoriser l'accès au sens et à la communication immédiate dans des situations concrètes.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl shadow-xl border-b-4 border-indigo-600 cursor-pointer hover:bg-slate-50 transition" onclick="showSection('apprentissage')">
+                        <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6"><i data-lucide="graduation-cap" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Apprentissage</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Mobiliser l'IA comme support pour développer les compétences langagières et l'autonomie progressive.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl shadow-xl border-b-4 border-emerald-600 cursor-pointer hover:bg-slate-50 transition" onclick="showSection('ressources')">
+                        <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6"><i data-lucide="folder-plus" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Conception</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Accompagner le formateur dans l'élaboration de supports pédagogiques différenciés.</p>
+                    </div>
+                </div>
+                <p class="mt-16 text-slate-400 font-medium italic text-sm">L’IA comme outil de médiation pour faciliter, soutenir et concevoir en contexte OEPRE.</p>
+            </div>
+        </section>
+ 
+        <!-- SECTION : CADRE PEDAGOGIQUE -->
+        <section id="cadre" class="view-section max-w-5xl mx-auto px-6 py-16">
+            <h2 class="text-3xl font-black mb-10 oepre-blue-text flex items-center gap-3"><i data-lucide="book-open"></i> Cadre de référence</h2>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <h3 class="font-bold text-xl text-slate-800">Les 3 axes de la circulaire OEPRE</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl border-l-4 border-blue-600">
+                            <div class="font-black text-blue-600 text-lg">I</div>
+                            <p class="text-sm text-slate-600 font-medium">Acquisition des bases de la langue française.</p>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl border-l-4 border-red-600">
+                            <div class="font-black text-red-600 text-lg">II</div>
+                            <p class="text-sm text-slate-600 font-medium">Connaissance des valeurs de la République et de leur mise en œuvre.</p>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl border-l-4 border-slate-600">
+                            <div class="font-black text-slate-600 text-lg">III</div>
+                            <p class="text-sm text-slate-600 font-medium">Compréhension du fonctionnement et des attentes de l'École.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-xl mb-6 text-slate-800">La méthodologie C.I.O.C.</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold italic text-xs">C</span><div><h5 class="text-sm font-bold">Contexte</h5><p class="text-[11px] text-slate-500 italic">"Je suis parent d'élève..."</p></div></div>
+                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold italic text-xs">I</span><div><h5 class="text-sm font-bold">Intention</h5><p class="text-[11px] text-slate-500 italic">"Je souhaite comprendre un document..."</p></div></div>
+                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold italic text-xs">O</span><div><h5 class="text-sm font-bold">Objectif</h5><p class="text-[11px] text-slate-500 italic">"Identifier les informations pratiques..."</p></div></div>
+                        <div class="flex items-center gap-4"><span class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold italic text-xs">C</span><div><h5 class="text-sm font-bold">Contenu attendu</h5><p class="text-[11px] text-slate-500 italic">"Transcription en français simplifié..."</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- SECTION : FACILITATION -->
+        <section id="facilitation" class="view-section max-w-6xl mx-auto px-6 py-16 text-center">
+            <h2 class="text-4xl font-black mb-4 oepre-blue-text">Facilitation</h2>
+            <p class="text-slate-600 text-lg mb-12 max-w-2xl mx-auto italic">Médiation pour lever les obstacles linguistiques et favoriser l'accès immédiat à l'information.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+                    <i data-lucide="message-square" class="text-blue-600"></i>
+                    <h4 class="font-bold">Compréhension de messages</h4>
+                    <p class="text-xs text-slate-500">Décryptage des informations essentielles dans les SMS ou communications ENT.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+                    <i data-lucide="file-text" class="text-blue-600"></i>
+                    <h4 class="font-bold">Accès aux documents</h4>
+                    <p class="text-xs text-slate-500">Identification des consignes dans les courriers administratifs ou scolaires.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+                    <i data-lucide="send" class="text-blue-600"></i>
+                    <h4 class="font-bold">Aide à la production</h4>
+                    <p class="text-xs text-slate-500">Support à la rédaction de réponses polies pour des demandes simples.</p>
+                </div>
+            </div>
+            <div class="mt-12 p-6 bg-slate-900 text-white rounded-3xl max-w-3xl mx-auto text-left">
+                <p class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-widest italic">Exemple de médiation :</p>
+                <p class="font-mono text-xs text-blue-300">"En tant que parent, aide-moi à identifier les pièces à fournir pour ce dossier administratif [Texte du document]."</p>
+            </div>
+        </section>
+ 
+        <!-- SECTION : APPRENTISSAGE -->
+        <section id="apprentissage" class="view-section max-w-6xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4 text-indigo-900">Apprentissage</h2>
+                <p class="text-slate-600 text-lg italic">Étayage des compétences de communication et de l'autonomie langagière.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-indigo-50 p-8 rounded-3xl">
+                    <h3 class="font-bold text-xl mb-6 text-indigo-900">L'IA comme ressource d'étayage</h3>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4"><div class="w-8 h-8 oepre-blue-bg text-white rounded-lg flex items-center justify-center shrink-0"><i data-lucide="eye" class="w-4 h-4"></i></div><div><h5 class="font-bold text-sm">Compréhension guidée</h5><p class="text-xs text-slate-500">Repérage des mots-clés et des structures récurrentes.</p></div></li>
+                        <li class="flex gap-4"><div class="w-8 h-8 oepre-blue-bg text-white rounded-lg flex items-center justify-center shrink-0"><i data-lucide="pen-tool" class="w-4 h-4"></i></div><div><h5 class="font-bold text-sm">Modélisation de la production</h5><p class="text-xs text-slate-500">Aide à l'élaboration de messages structurés et adaptés.</p></div></li>
+                        <li class="flex gap-4"><div class="w-8 h-8 oepre-blue-bg text-white rounded-lg flex items-center justify-center shrink-0"><i data-lucide="refresh-cw" class="w-4 h-4"></i></div><div><h5 class="font-bold text-sm">Stratégies de reformulation</h5><p class="text-xs text-slate-500">Passage de l'intention à la forme langagière attendue.</p></div></li>
+                    </ul>
+                </div>
+                <div class="space-y-8 p-6 bg-white rounded-2xl shadow-sm border border-indigo-100">
+                    <h4 class="font-bold text-indigo-800 mb-2">Progression vers l'autonomie</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">L'IA permet une médiation ajustée au profil du parent, favorisant une réduction progressive des aides linguistiques.</p>
+                    <h4 class="font-bold text-indigo-800 mb-2">Interaction sécurisée</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Espace d'entraînement pour préparer les échanges avec les acteurs de l'École ou des institutions.</p>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- SECTION : CONCEPTION (RESSOURCES) -->
+        <section id="ressources" class="view-section max-w-6xl mx-auto px-6 py-16">
+            <h2 class="text-4xl font-black mb-4 text-emerald-900 text-center">Conception pédagogique</h2>
+            <p class="text-slate-600 text-lg mb-16 text-center italic">Aide à l'élaboration de supports adaptés aux besoins spécifiques des parents.</p>
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="p-6 bg-white rounded-2xl shadow-sm border-l-4 border-emerald-500">
+                        <h4 class="font-bold mb-2">Ingénierie de fiches</h4>
+                        <p class="text-sm text-slate-500">Élaboration de lexiques bilingues ou d'exercices de repérage à partir de supports réels.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl shadow-sm border-l-4 border-emerald-500">
+                        <h4 class="font-bold mb-2">Différenciation de supports</h4>
+                        <p class="text-sm text-slate-500">Adaptation des documents pour les niveaux A1, A2 ou B1 en fonction du groupe.</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 p-8 rounded-3xl border border-emerald-100 text-center">
+                    <h3 class="font-bold text-emerald-900 mb-6 text-lg">Médiation par l'enseignant</h3>
+                    <p class="text-xs text-slate-600 italic">"Élabore une fiche de lexique illustrée pour un parent A1 sur le thème du bulletin."</p>
+                    <div class="mt-6 p-4 bg-white rounded-xl border border-emerald-200">
+                        <p class="text-[11px] text-slate-500 leading-relaxed">L'IA devient une aide à la conception pour le formateur, permettant d'ajuster les supports pédagogiques en temps réel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- SECTION : EFFETS ET RECONNAISSANCE -->
+        <section id="impact" class="view-section max-w-6xl mx-auto px-6 py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black mb-4 oepre-blue-text">Effets et reconnaissance du projet</h2>
+                <p class="text-slate-600 text-lg italic">Impacts observés au cours du déploiement du projet IA et Parentalité.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-4 border-blue-600">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Dispositif OEPRE</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Un accompagnement plus différencié et des réponses plus ajustées aux besoins des parents.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-4 border-indigo-600">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Ateliers et tutorat</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Dynamique d’entraide renforcée, engagement des parents tuteurs et valorisation de leur rôle de médiateurs.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-4 border-emerald-600">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Territoire</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Visibilité accrue des publics OEPRE, inclusion sociale renforcée et ouverture partenariale.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-4 border-red-600">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Rayonnement académique</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Reconnaissance institutionnelle à travers la participation à des événements académiques marquants.</p>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- SECTION : PRESSE -->
+        <section id="presse" class="view-section max-w-6xl mx-auto px-6 py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black mb-4 oepre-blue-text">Presse</h2>
+                <p class="text-slate-600 text-lg italic">Témoignages et publications relayant le projet sur le territoire.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <a href="https://c.republicain-lorrain.fr/societe/2025/07/26/l-intelligence-artificielle-au-service-de-l-inclusion-sociale-et-citoyenne" target="_blank" class="bg-white p-8 rounded-2xl border hover:shadow-md transition group">
+                    <span class="text-[10px] font-black text-blue-600 uppercase mb-4 block">Républicain Lorrain - 19/06/2025</span>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-blue-900 transition leading-tight">L’IA au service de l’inclusion sociale et citoyenne</h3>
+                    <div class="flex items-center text-blue-600 font-bold text-xs gap-2"><i data-lucide="link" class="w-4 h-4"></i> Lire l'article</div>
+                </a>
+                <a href="https://c.republicain-lorrain.fr/education/2025/12/15/au-lycee-blaise-pascal-des-parents-utilisent-l-ia-pour-suivre-la-scolarite-de-leur-enfant" target="_blank" class="bg-white p-8 rounded-2xl border hover:shadow-md transition group">
+                    <span class="text-[10px] font-black text-blue-600 uppercase mb-4 block">Républicain Lorrain - 02/04/2026</span>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-blue-900 transition leading-tight">Suivi de scolarité au lycée Blaise-Pascal</h3>
+                    <div class="flex items-center text-blue-600 font-bold text-xs gap-2"><i data-lucide="link" class="w-4 h-4"></i> Lire l'article</div>
+                </a>
+            </div>
+        </section>
+ 
+        <!-- SECTION : ATELIERS DU PROJET -->
+        <section id="annexes" class="view-section max-w-6xl mx-auto px-6 py-16">
+            <h2 class="text-3xl font-black mb-4 oepre-blue-text">Ateliers du projet IA et parentalité</h2>
+            <p class="text-slate-600 mb-10 italic">Mises en œuvre concrètes de la méthodologie C.I.O.C. par thématique.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div><h4 class="font-bold text-slate-800 mb-2">L'école</h4><p class="text-[11px] text-slate-500">Comprendre un bulletin scolaire.</p></div>
+                    <button onclick="openAnnex('ecole')" class="mt-6 text-xs font-bold oepre-blue-text flex items-center gap-2">Consulter <i data-lucide="file-check" class="w-3 h-3"></i></button>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div><h4 class="font-bold text-slate-800 mb-2">Le logement</h4><p class="text-[11px] text-slate-500">Courrier de bailleur (intervention).</p></div>
+                    <button onclick="openAnnex('logement')" class="mt-6 text-xs font-bold oepre-blue-text flex items-center gap-2">Consulter <i data-lucide="file-check" class="w-3 h-3"></i></button>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div><h4 class="font-bold text-slate-800 mb-2">Les services publics</h4><p class="text-[11px] text-slate-500">Justificatif de domicile manquant.</p></div>
+                    <button onclick="openAnnex('services')" class="mt-6 text-xs font-bold oepre-blue-text flex items-center gap-2">Consulter <i data-lucide="file-check" class="w-3 h-3"></i></button>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div><h4 class="font-bold text-slate-800 mb-2">L'emploi</h4><p class="text-[11px] text-slate-500">Réponse employeur et entretien.</p></div>
+                    <button onclick="openAnnex('emploi')" class="mt-6 text-xs font-bold oepre-blue-text flex items-center gap-2">Consulter <i data-lucide="file-check" class="w-3 h-3"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <!-- MODAL -->
+    <div id="annex-modal" class="modal-overlay" onclick="closeAnnex(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div id="modal-header">
+                        <span id="modal-tag" class="text-[10px] font-black uppercase tracking-widest px-3 py-1 bg-slate-100 rounded-full mb-2 inline-block">Mise en œuvre</span>
+                        <h3 id="modal-title" class="text-2xl font-black oepre-blue-text leading-tight">Titre</h3>
+                    </div>
+                    <button onclick="closeAnnex()" class="p-2 bg-slate-100 rounded-full hover:bg-slate-200"><i data-lucide="x"></i></button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                            <h4 class="text-xs font-black text-blue-900 mb-2 uppercase tracking-widest">Situation travaillée</h4>
+                            <p id="modal-situation" class="text-sm text-blue-800 italic leading-relaxed">...</p>
+                        </div>
+                        <div class="bg-slate-900 p-6 rounded-2xl text-white">
+                            <h4 class="text-[10px] font-black text-blue-400 mb-4 uppercase tracking-widest">Prompt prêt à copier</h4>
+                            <p id="modal-full-prompt" class="text-[11px] text-blue-100 font-mono leading-relaxed bg-slate-800 p-4 rounded-lg border border-slate-700">...</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                            <h4 class="text-xs font-black text-slate-800 mb-3 uppercase tracking-widest">Aide à l'action</h4>
+                            <p id="modal-action" class="text-sm text-slate-600 leading-relaxed italic">...</p>
+                        </div>
+                        <div class="p-6 bg-amber-50 rounded-2xl border border-amber-200">
+                            <h4 class="text-xs font-black text-amber-900 mb-3 uppercase tracking-widest">Repère parents tuteurs</h4>
+                            <p id="modal-tutor" class="text-sm text-amber-800 leading-relaxed italic">...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-50 px-8 py-4 border-t text-right"><button onclick="closeAnnex()" class="text-xs font-black oepre-blue-text uppercase">Fermer la fiche</button></div>
+        </div>
+    </div>
+ 
+    <!-- PIED DE PAGE -->
+    <footer class="bg-slate-900 text-white py-12 px-6 border-t-8 border-[#000091]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 text-[11px] uppercase font-bold tracking-tight">
+            <div class="max-w-md">
+                <div class="bg-white text-slate-900 px-3 py-1 rounded inline-block mb-4">Vigilance et usage raisonné</div>
+                <ul class="text-slate-400 space-y-2">
+                    <li>• Vérifier systématiquement les contenus produits par l'IA.</li>
+                    <li>• Anonymisation stricte des données personnelles (noms, adresses).</li>
+                    <li>• L'outil soutient la médiation, sans se substituer à l'humain.</li>
+                </ul>
+            </div>
+            <div class="text-right">
+                <p class="opacity-60">Projet IA & Parentalité - BEF Est-Mosellan</p>
+                <p class="opacity-40 mt-1">Académie de Nancy-Metz © 2024</p>
+            </div>
+        </div>
+    </footer>
+ 
+    <script>
+        const annexData = {
+            ecole: {
+                title: "Atelier 1 - L'école",
+                situation: "Comprendre un bulletin scolaire et agir en conséquence.",
+                fullPrompt: "Je suis parent d'élève. Je veux comprendre les remarques du bulletin. Voici le texte: [COLLER LE TEXTE ICI]. Explique avec des mots simples. Dis ce que je dois retenir et propose 3 actions concrètes pour aider mon enfant.",
+                action: "Identifier les points forts et les difficultés, puis prévoir un échange avec l'enfant ou l'établissement.",
+                tutor: "Faire d'abord reformuler ce que la personne a compris seule, puis utiliser l'IA pour confirmer ou clarifier."
+            },
+            logement: {
+                title: "Atelier 2 - Le logement",
+                situation: "Comprendre un courrier du bailleur après un signalement d'infiltration d'eau.",
+                fullPrompt: "Je suis locataire. Je veux comprendre ce courrier du bailleur. Voici le texte : [COLLER LE TEXTE ICI]. Explique simplement. Dis la date, l'horaire et ce que je dois faire.",
+                action: "Repérer l'horaire de passage du technicien et vérifier la présence au logement.",
+                tutor: "Faire repérer les informations pratiques sur le document papier avant la sollicitation de l'IA."
+            },
+            services: {
+                title: "Atelier 3 - Les services publics",
+                situation: "Comprendre une demande administrative (dossier incomplet) et identifier la pièce à transmettre.",
+                fullPrompt: "Je suis un usager. Je veux comprendre cette lettre administrative. Voici le texte: [COLLER LE TEXTE ICI]. Explique avec des mots simples. Dis quel document je dois envoyer et comment je peux le transmettre.",
+                action: "Identifier la pièce manquante exacte et choisir un justificatif valide (facture, quittance).",
+                tutor: "Vérifier avec la personne la date du document demandé et les modes d'envoi possibles."
+            },
+            emploi: {
+                title: "Atelier 4 - L'emploi",
+                situation: "Comprendre une réponse d'employeur ou une convocation à un entretien de recrutement.",
+                fullPrompt: "Je cherche un travail. Je veux comprendre ce message professionnel. Voici le texte: [COLLER LE TEXTE ICI]. Explique simplement. Dis ce que je dois faire, et s'il y a un rendez-vous, précise la date, l'heure et le lieu.",
+                action: "Identifier les documents à fournir (CV, lettre) et préparer la checklist pour l'entretien.",
+                tutor: "Distinguer les deux situations (envoi de documents vs entretien) avant d'organiser l'action."
+            }
+        };
+ 
+        function showSection(id) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.toggle('active', l.dataset.section === id);
+            });
+            window.scrollTo(0,0);
+        }
+ 
+        function openAnnex(key) {
+            const data = annexData[key];
+            if (!data) return;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-situation').innerText = data.situation;
+            document.getElementById('modal-full-prompt').innerText = data.fullPrompt;
+            document.getElementById('modal-action').innerText = data.action;
+            document.getElementById('modal-tutor').innerText = data.tutor;
+            document.getElementById('annex-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+ 
+        function closeAnnex(event) {
+            if (event && event.target !== document.getElementById('annex-modal') && event.type === 'click' && !event.target.closest('button')) return;
+            document.getElementById('annex-modal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+ 
+        lucide.createIcons();
+    </script>
+</body>
+</html>
